@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mAi — Data Science & AI Laboratory</title>
+  <meta name="description" content="Interactive Data Science & AI portfolio. Explore ML models, run code, visualize data, and learn." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>🧠</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader-overlay" id="loader">
+  <div class="loader-logo">mAi</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  <div class="loader-text">Initializing AI Laboratory...</div>
+</div>
+
+<!-- READ PROGRESS -->
+<div id="read-progress"></div>
+
+<!-- NEURAL BG -->
+<canvas id="neural-bg"></canvas>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">m<span>Ai</span></div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#playground">Playground</a></li>
+    <li><a href="#visualizations">Viz</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#ml-lab">ML Lab</a></li>
+    <li><a href="#nlp">NLP</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-btn">Get Started</button>
+  <div class="hamburger" role="button" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div style="position:relative;z-index:2;width:100%">
+    <div class="hero-badge">🟢 Live & Interactive</div>
+    <h1 class="hero-title">
+      Data Science &<br><span class="gradient-text">AI Laboratory</span>
+    </h1>
+    <div class="hero-subtitle-typed">
+      <span id="typed-text"></span><span class="cursor">|</span>
+    </div>
+    <p class="hero-desc">Explore, run, and visualize Data Science projects directly in the browser. A futuristic playground for ML, NLP, and Intelligent Systems.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('playground').scrollIntoView({behavior:'smooth'})">🚀 Explore Projects</button>
+      <button class="btn-outline" onclick="document.getElementById('blog').scrollIntoView({behavior:'smooth'})">📖 Read Blog</button>
+      <button class="btn-ghost" onclick="document.getElementById('ml-lab').scrollIntoView({behavior:'smooth'})">⚗️ Launch Lab</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" data-count="24" data-suffix="+">0+</div><div class="stat-label">Projects</div></div>
+      <div class="stat"><div class="stat-num" data-count="18" data-suffix="+">0+</div><div class="stat-label">Articles</div></div>
+      <div class="stat"><div class="stat-num" data-count="12" data-suffix="+">0+</div><div class="stat-label">Technologies</div></div>
+      <div class="stat"><div class="stat-num" data-count="9" data-suffix=" ML">0 ML</div><div class="stat-label">Algorithms</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PLAYGROUND ── -->
+<section id="playground">
+  <div class="container section-pad">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">// interactive</div>
+      <h2 class="section-title">Data Science <span class="accent">Playground</span></h2>
+      <p class="section-desc">Run live code examples directly in the browser. Click "Run" to execute.</p>
+    </div>
+  </div>
+  <div class="playground-grid">
+
+    <!-- Window 1: Pandas -->
+    <div class="window fade-up">
+      <div class="window-titlebar">
+        <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <span class="window-title">pandas_analysis.py</span>
+      </div>
+      <div class="window-body">
+        <div class="code-area"><pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># Create sample dataset</span>
+data = {
+    <span class="str">'Name'</span>: [<span class="str">'Alice'</span>, <span class="str">'Bob'</span>, <span class="str">'Charlie'</span>, <span class="str">'Diana'</span>],
+    <span class="str">'Age'</span>: [<span class="num">25</span>, <span class="num">30</span>, <span class="num">35</span>, <span class="num">28</span>],
+    <span class="str">'Score'</span>: [<span class="num">88.5</span>, <span class="num">92.3</span>, <span class="num">78.9</span>, <span class="num">95.1</span>]
+}
+df = pd.<span class="fn">DataFrame</span>(data)
+
+<span class="cm"># Statistical summary</span>
+<span class="fn">print</span>(df.<span class="fn">describe</span>())
+<span class="fn">print</span>(<span class="str">f"Mean Score: {df['Score'].mean():.2f}"</span>)</pre></div>
+        <button class="run-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Run</button>
+        <div class="output-panel">
+          <div class="output-label">Output</div>
+               Age      Score<br>
+count   4.000000   4.000000<br>
+mean   29.500000  88.700000<br>
+std     4.434000   6.892000<br>
+min    25.000000  78.900000<br>
+max    35.000000  95.100000<br>
+<span style="color:#00d4ff">Mean Score: 88.70</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Window 2: NumPy -->
+    <div class="window fade-up">
+      <div class="window-titlebar">
+        <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <span class="window-title">numpy_matrix.py</span>
+      </div>
+      <div class="window-body">
+        <div class="code-area"><pre><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># Matrix operations</span>
+A = np.<span class="fn">array</span>([[<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>],[<span class="num">4</span>,<span class="num">5</span>,<span class="num">6</span>],[<span class="num">7</span>,<span class="num">8</span>,<span class="num">9</span>]])
+B = np.<span class="fn">random.rand</span>(<span class="num">3</span>, <span class="num">3</span>)
+
+eigenvalues, eigenvectors = np.<span class="fn">linalg.eig</span>(A)
+determinant = np.<span class="fn">linalg.det</span>(B)
+dot_product = np.<span class="fn">dot</span>(A, B)
+
+<span class="fn">print</span>(<span class="str">"Eigenvalues:"</span>, eigenvalues.<span class="fn">round</span>(<span class="num">3</span>))
+<span class="fn">print</span>(<span class="str">f"Det(B) = {determinant:.4f}"</span>)
+<span class="fn">print</span>(<span class="str">"Matrix shape:"</span>, dot_product.<span class="var">shape</span>)</pre></div>
+        <button class="run-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Run</button>
+        <div class="output-panel">
+          <div class="output-label">Output</div>
+Eigenvalues: [1.611e+01 -1.117e+00 -1.304e-15]<br>
+Det(B) = 0.0834<br>
+Matrix shape: (3, 3)
+        </div>
+      </div>
+    </div>
+
+    <!-- Window 3: Scikit-learn -->
+    <div class="window fade-up">
+      <div class="window-titlebar">
+        <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <span class="window-title">ml_classification.py</span>
+      </div>
+      <div class="window-body">
+        <div class="code-area"><pre><span class="kw">from</span> sklearn.datasets <span class="kw">import</span> make_classification
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> accuracy_score
+
+X, y = make_classification(n_samples=<span class="num">1000</span>, n_features=<span class="num">20</span>)
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(X, y, test_size=<span class="num">0.2</span>)
+
+model = <span class="fn">RandomForestClassifier</span>(n_estimators=<span class="num">100</span>, random_state=<span class="num">42</span>)
+model.<span class="fn">fit</span>(X_train, y_train)
+acc = <span class="fn">accuracy_score</span>(y_test, model.<span class="fn">predict</span>(X_test))
+<span class="fn">print</span>(<span class="str">f"Accuracy: {acc*100:.2f}%"</span>)</pre></div>
+        <button class="run-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Run</button>
+        <div class="output-panel">
+          <div class="output-label">Output</div>
+Training RandomForest... ████████████ 100%<br>
+<span style="color:#00ff88">Accuracy: 94.50%</span><br>
+Feature importance computed. Model ready.
+        </div>
+      </div>
+    </div>
+
+    <!-- Window 4: NLP -->
+    <div class="window fade-up">
+      <div class="window-titlebar">
+        <div class="window-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+        <span class="window-title">nlp_sentiment.py</span>
+      </div>
+      <div class="window-body">
+        <div class="code-area"><pre><span class="kw">from</span> textblob <span class="kw">import</span> TextBlob
+<span class="kw">import</span> re
+
+texts = [
+    <span class="str">"This machine learning model is amazing!"</span>,
+    <span class="str">"The results are terrible and disappointing."</span>,
+    <span class="str">"The data looks somewhat normal today."</span>
+]
+
+<span class="kw">for</span> text <span class="kw">in</span> texts:
+    blob = <span class="fn">TextBlob</span>(text)
+    polarity = blob.sentiment.<span class="var">polarity</span>
+    label = <span class="str">"POS"</span> <span class="kw">if</span> polarity > <span class="num">0</span> <span class="kw">else</span> <span class="str">"NEG"</span> <span class="kw">if</span> polarity < <span class="num">0</span> <span class="kw">else</span> <span class="str">"NEU"</span>
+    <span class="fn">print</span>(<span class="str">f"[{label}] {polarity:+.2f} | {text[:30]}..."</span>)</pre></div>
+        <button class="run-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Run</button>
+        <div class="output-panel">
+          <div class="output-label">Output</div>
+<span style="color:#00ff88">[POS] +0.75 | This machine learning model is...</span><br>
+<span style="color:#ff6b6b">[NEG] -0.62 | The results are terrible and d...</span><br>
+<span style="color:#8b9cad">[NEU] +0.10 | The data looks somewhat normal...</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- ── VISUALIZATIONS ── -->
+<section id="visualizations">
+  <div class="container section-pad">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">// charts & graphs</div>
+      <h2 class="section-title">Visualization <span class="accent">Gallery</span></h2>
+      <p class="section-desc">Beautiful animated data visualizations powered by Chart.js</p>
+    </div>
+    <div class="viz-grid">
+
+      <div class="viz-card fade-up">
+        <div class="viz-canvas-wrap"><canvas id="lineChart"></canvas></div>
+        <div class="viz-info">
+          <div class="viz-title">Time Series — Model Performance</div>
+          <div class="viz-desc">Comparative line chart showing two model accuracy metrics over 12 months.</div>
+          <div class="tag-row"><span class="tag">Chart.js</span><span class="tag">Time Series</span><span class="tag">Line</span></div>
+        </div>
+      </div>
+
+      <div class="viz-card fade-up">
+        <div class="viz-canvas-wrap"><canvas id="barChart"></canvas></div>
+        <div class="viz-info">
+          <div class="viz-title">Language Popularity Index</div>
+          <div class="viz-desc">Bar chart comparing usage rates across major data science languages.</div>
+          <div class="tag-row"><span class="tag">Bar Chart</span><span class="tag">Comparison</span></div>
+        </div>
+      </div>
+
+      <div class="viz-card fade-up">
+        <div class="viz-canvas-wrap"><canvas id="scatterChart"></canvas></div>
+        <div class="viz-info">
+          <div class="viz-title">K-Means Cluster Scatter</div>
+          <div class="viz-desc">Three-cluster scatter plot showing data point distribution in 2D feature space.</div>
+          <div class="tag-row"><span class="tag">Scatter</span><span class="tag">Clustering</span><span class="tag">K-Means</span></div>
+        </div>
+      </div>
+
+      <div class="viz-card fade-up">
+        <div class="viz-canvas-wrap"><canvas id="radarChart"></canvas></div>
+        <div class="viz-info">
+          <div class="viz-title">Skill Radar Chart</div>
+          <div class="viz-desc">Radar visualization of competency levels across core data science domains.</div>
+          <div class="tag-row"><span class="tag">Radar</span><span class="tag">Skills</span></div>
+        </div>
+      </div>
+
+      <div class="viz-card fade-up">
+        <div class="viz-canvas-wrap"><canvas id="doughnutChart"></canvas></div>
+        <div class="viz-info">
+          <div class="viz-title">Project Category Distribution</div>
+          <div class="viz-desc">Doughnut chart showing proportion of projects by ML task type.</div>
+          <div class="tag-row"><span class="tag">Doughnut</span><span class="tag">Distribution</span></div>
+        </div>
+      </div>
+
+      <div class="viz-card fade-up">
+        <div class="viz-canvas-wrap"><canvas id="tsChart"></canvas></div>
+        <div class="viz-info">
+          <div class="viz-title">Stock Forecast with Prediction Band</div>
+          <div class="viz-desc">Time series with dashed forecast line from day 25 onwards.</div>
+          <div class="tag-row"><span class="tag">Forecast</span><span class="tag">Time Series</span><span class="tag">Finance</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- ── PROJECTS ── -->
+<section id="projects">
+  <div class="container section-pad">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">// portfolio</div>
+      <h2 class="section-title">Mini DS <span class="accent">Projects</span></h2>
+      <p class="section-desc">End-to-end data science projects with live demos and source code</p>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card fade-up">
+        <div class="project-icon">🚢</div>
+        <div class="project-title">Titanic Survival Prediction</div>
+        <div class="project-desc">Binary classification predicting survival using passenger features. Feature engineering on age, class, and family size.</div>
+        <div class="project-tech"><span class="tech-tag">Pandas</span><span class="tech-tag">Scikit-learn</span><span class="tech-tag">LogReg</span><span class="tech-tag">EDA</span></div>
+        <div class="project-btns">
+          <button class="p-btn-demo" onclick="alert('Demo launching...')">▶ Demo</button>
+          <button class="p-btn-code" onclick="alert('Opening GitHub...')">{'</>'}  Code</button>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">🏠</div>
+        <div class="project-title">House Price Prediction</div>
+        <div class="project-desc">Regression model on the Ames Housing dataset. Gradient boosting with feature selection and cross-validation.</div>
+        <div class="project-tech"><span class="tech-tag">XGBoost</span><span class="tech-tag">Feature Eng.</span><span class="tech-tag">Regression</span></div>
+        <div class="project-btns">
+          <button class="p-btn-demo" onclick="alert('Demo launching...')">▶ Demo</button>
+          <button class="p-btn-code" onclick="alert('Opening GitHub...')">{'</>'}  Code</button>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">🎯</div>
+        <div class="project-title">Customer Segmentation</div>
+        <div class="project-desc">K-Means and hierarchical clustering on RFM data. Identifies high-value, at-risk, and new customer segments.</div>
+        <div class="project-tech"><span class="tech-tag">K-Means</span><span class="tech-tag">PCA</span><span class="tech-tag">Plotly</span></div>
+        <div class="project-btns">
+          <button class="p-btn-demo" onclick="alert('Demo launching...')">▶ Demo</button>
+          <button class="p-btn-code" onclick="alert('Opening GitHub...')">{'</>'}  Code</button>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">💬</div>
+        <div class="project-title">Sentiment Analysis</div>
+        <div class="project-desc">BERT fine-tuned on movie reviews. Achieves 93% accuracy with attention visualization on key sentiment words.</div>
+        <div class="project-tech"><span class="tech-tag">BERT</span><span class="tech-tag">HuggingFace</span><span class="tech-tag">NLP</span></div>
+        <div class="project-btns">
+          <button class="p-btn-demo" onclick="alert('Demo launching...')">▶ Demo</button>
+          <button class="p-btn-code" onclick="alert('Opening GitHub...')">{'</>'}  Code</button>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">📧</div>
+        <div class="project-title">Spam Detection</div>
+        <div class="project-desc">Email spam classifier using TF-IDF and Naive Bayes. 98.4% accuracy with low false-positive rate on Ham.</div>
+        <div class="project-tech"><span class="tech-tag">TF-IDF</span><span class="tech-tag">Naive Bayes</span><span class="tech-tag">NLP</span></div>
+        <div class="project-btns">
+          <button class="p-btn-demo" onclick="alert('Demo launching...')">▶ Demo</button>
+          <button class="p-btn-code" onclick="alert('Opening GitHub...')">{'</>'}  Code</button>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">🎬</div>
+        <div class="project-title">Movie Recommendation</div>
+        <div class="project-desc">Collaborative and content-based hybrid recommender. Matrix factorization on 100K MovieLens ratings.</div>
+        <div class="project-tech"><span class="tech-tag">SVD</span><span class="tech-tag">Cosine Sim</span><span class="tech-tag">RecSys</span></div>
+        <div class="project-btns">
+          <button class="p-btn-demo" onclick="alert('Demo launching...')">▶ Demo</button>
+          <button class="p-btn-code" onclick="alert('Opening GitHub...')">{'</>'}  Code</button>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">📈</div>
+        <div class="project-title">Stock Market Analysis</div>
+        <div class="project-desc">LSTM network forecasting stock prices. Technical indicators + sentiment from financial news headlines.</div>
+        <div class="project-tech"><span class="tech-tag">LSTM</span><span class="tech-tag">PyTorch</span><span class="tech-tag">Finance</span></div>
+        <div class="project-btns">
+          <button class="p-btn-demo" onclick="alert('Demo launching...')">▶ Demo</button>
+          <button class="p-btn-code" onclick="alert('Opening GitHub...')">{'</>'}  Code</button>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">🎓</div>
+        <div class="project-title">Student Performance Prediction</div>
+        <div class="project-desc">Predicts student final grades using study habits, social factors, and past performance with 88% R² score.</div>
+        <div class="project-tech"><span class="tech-tag">Random Forest</span><span class="tech-tag">SHAP</span><span class="tech-tag">Seaborn</span></div>
+        <div class="project-btns">
+          <button class="p-btn-demo" onclick="alert('Demo launching...')">▶ Demo</button>
+          <button class="p-btn-code" onclick="alert('Opening GitHub...')">{'</>'}  Code</button>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-icon">📦</div>
+        <div class="project-title">Sales Forecasting</div>
+        <div class="project-desc">Prophet-based time series forecasting for retail sales. Handles seasonality, holidays, and trend changepoints.</div>
+        <div class="project-tech"><span class="tech-tag">Prophet</span><span class="tech-tag">Time Series</span><span class="tech-tag">Plotly</span></div>
+        <div class="project-btns">
+          <button class="p-btn-demo" onclick="alert('Demo launching...')">▶ Demo</button>
+          <button class="p-btn-code" onclick="alert('Opening GitHub...')">{'</>'}  Code</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- ── ML LAB ── -->
+<section id="ml-lab">
+  <div class="container section-pad">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">// interactive demos</div>
+      <h2 class="section-title">ML <span class="accent">Laboratory</span></h2>
+      <p class="section-desc">Select an algorithm, adjust parameters, and see predictions update in real time.</p>
+    </div>
+    <div class="ml-grid">
+      <div class="algo-list fade-up">
+        <div class="algo-item active" onclick="this.click()">
+          <div class="algo-dot"></div><span class="algo-name">Linear Regression</span><span class="algo-cat">Regression</span>
+        </div>
+        <div class="algo-item" onclick="this.click()">
+          <div class="algo-dot"></div><span class="algo-name">Logistic Regression</span><span class="algo-cat">Classification</span>
+        </div>
+        <div class="algo-item" onclick="this.click()">
+          <div class="algo-dot"></div><span class="algo-name">Decision Trees</span><span class="algo-cat">Classification</span>
+        </div>
+        <div class="algo-item" onclick="this.click()">
+          <div class="algo-dot"></div><span class="algo-name">Random Forest</span><span class="algo-cat">Ensemble</span>
+        </div>
+        <div class="algo-item" onclick="this.click()">
+          <div class="algo-dot"></div><span class="algo-name">K-Nearest Neighbors</span><span class="algo-cat">Instance</span>
+        </div>
+        <div class="algo-item" onclick="this.click()">
+          <div class="algo-dot"></div><span class="algo-name">Support Vector Machines</span><span class="algo-cat">Kernel</span>
+        </div>
+        <div class="algo-item" onclick="this.click()">
+          <div class="algo-dot"></div><span class="algo-name">K-Means Clustering</span><span class="algo-cat">Unsupervised</span>
+        </div>
+        <div class="algo-item" onclick="this.click()">
+          <div class="algo-dot"></div><span class="algo-name">PCA</span><span class="algo-cat">Reduction</span>
+        </div>
+        <div class="algo-item" onclick="this.click()">
+          <div class="algo-dot"></div><span class="algo-name">Gradient Boosting</span><span class="algo-cat">Ensemble</span>
+        </div>
+      </div>
+
+      <div class="ml-demo-panel fade-up">
+        <div class="ml-demo-title" id="ml-demo-title">Linear Regression</div>
+        <div class="ml-demo-desc" id="ml-demo-desc">Models linear relationship between input variables and a continuous output. Minimizes sum of squared residuals.</div>
+        <div class="param-group">
+          <div class="param-label">Learning Rate <span class="param-val" id="lr-slider-val">0.01</span></div>
+          <input type="range" class="ml-slider" id="lr-slider" min="1" max="100" value="1" step="1">
+        </div>
+        <div class="param-group">
+          <div class="param-label">Epochs <span class="param-val" id="epochs-slider-val">100</span></div>
+          <input type="range" class="ml-slider" id="epochs-slider" min="10" max="500" value="100">
+        </div>
+        <div class="param-group">
+          <div class="param-label">Train/Test Split <span class="param-val" id="split-slider-val">80%</span></div>
+          <input type="range" class="ml-slider" id="split-slider" min="50" max="90" value="80">
+        </div>
+        <div class="ml-chart-wrap"><canvas id="mlChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- ── NLP STUDIO ── -->
+<section id="nlp">
+  <div class="container section-pad">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">// text intelligence</div>
+      <h2 class="section-title">NLP <span class="accent">Studio</span></h2>
+      <p class="section-desc">Enter your own text and see NLP algorithms process it live.</p>
+    </div>
+    <div class="nlp-grid">
+
+      <div class="nlp-card fade-up" data-nlp="tokenize">
+        <div class="nlp-card-title"><span class="nlp-icon">🔤</span>Tokenization</div>
+        <textarea class="nlp-textarea" placeholder="Enter a sentence to tokenize...">Natural language processing is a fascinating field of AI.</textarea>
+        <button class="nlp-run">▶ Tokenize</button>
+        <div class="nlp-result"></div>
+      </div>
+
+      <div class="nlp-card fade-up" data-nlp="sentiment">
+        <div class="nlp-card-title"><span class="nlp-icon">💭</span>Sentiment Analysis</div>
+        <textarea class="nlp-textarea" placeholder="Enter text to analyze sentiment...">This deep learning model is absolutely amazing and works great!</textarea>
+        <button class="nlp-run">▶ Analyze</button>
+        <div class="nlp-result"></div>
+      </div>
+
+      <div class="nlp-card fade-up" data-nlp="ner">
+        <div class="nlp-card-title"><span class="nlp-icon">🏷️</span>Named Entity Recognition</div>
+        <textarea class="nlp-textarea" placeholder="Enter text with names, places, orgs...">Elon Musk founded Tesla in Silicon Valley. Google and Microsoft are competitors.</textarea>
+        <button class="nlp-run">▶ Extract Entities</button>
+        <div class="nlp-result"></div>
+      </div>
+
+      <div class="nlp-card fade-up" data-nlp="tfidf">
+        <div class="nlp-card-title"><span class="nlp-icon">📊</span>TF-IDF Terms</div>
+        <textarea class="nlp-textarea" placeholder="Enter a paragraph...">Machine learning algorithms learn patterns from training data. Deep learning uses neural networks with many layers to learn complex representations from data.</textarea>
+        <button class="nlp-run">▶ Compute TF-IDF</button>
+        <div class="nlp-result"></div>
+      </div>
+
+      <div class="nlp-card fade-up" data-nlp="clean">
+        <div class="nlp-card-title"><span class="nlp-icon">🧹</span>Text Cleaning</div>
+        <textarea class="nlp-textarea" placeholder="Enter dirty text...">Hello!!! This is a TEST text... with punctuation, CAPS, and extra   spaces!!!</textarea>
+        <button class="nlp-run">▶ Clean Text</button>
+        <div class="nlp-result"></div>
+      </div>
+
+      <div class="nlp-card fade-up" data-nlp="classify">
+        <div class="nlp-card-title"><span class="nlp-icon">🗂️</span>Text Classification</div>
+        <textarea class="nlp-textarea" placeholder="Enter a text passage...">The stock market declined today as inflation data came in higher than expected.</textarea>
+        <button class="nlp-run">▶ Classify</button>
+        <div class="nlp-result"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- ── BLOG ── -->
+<section id="blog">
+  <div class="container section-pad">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">// articles & tutorials</div>
+      <h2 class="section-title">Data Science <span class="accent">Blog</span></h2>
+      <p class="section-desc">Practical tutorials, tips, and deep dives into modern data science</p>
+    </div>
+    <div class="blog-search-wrap fade-up">
+      <input type="text" class="blog-search" id="blog-search" placeholder="🔍 Search articles..." />
+      <div class="blog-cats">
+        <button class="blog-cat active" data-cat="all">All</button>
+        <button class="blog-cat" data-cat="pandas">Pandas</button>
+        <button class="blog-cat" data-cat="ml">ML</button>
+        <button class="blog-cat" data-cat="dl">Deep Learning</button>
+        <button class="blog-cat" data-cat="nlp">NLP</button>
+        <button class="blog-cat" data-cat="career">Career</button>
+      </div>
+    </div>
+    <div class="blog-grid">
+
+      <div class="blog-card fade-up" data-cat="pandas">
+        <div class="blog-card-eyebrow">
+          <span class="blog-category">Pandas</span>
+          <span class="blog-read-time">⏱ 8 min read</span>
+        </div>
+        <div class="blog-card-title">10 Pandas Tricks Every Data Scientist Must Know</div>
+        <div class="blog-card-excerpt">From method chaining to efficient groupby operations — these patterns will make your data wrangling 10x faster.</div>
+        <div class="blog-card-footer">
+          <span class="blog-date">May 28, 2025</span>
+          <span class="blog-read-link">Read →</span>
+        </div>
+      </div>
+
+      <div class="blog-card fade-up" data-cat="ml">
+        <div class="blog-card-eyebrow">
+          <span class="blog-category">Machine Learning</span>
+          <span class="blog-read-time">⏱ 12 min read</span>
+        </div>
+        <div class="blog-card-title">Understanding Gradient Boosting from Scratch</div>
+        <div class="blog-card-excerpt">A visual, math-light explanation of how XGBoost and LightGBM learn by iteratively correcting prior errors.</div>
+        <div class="blog-card-footer">
+          <span class="blog-date">May 15, 2025</span>
+          <span class="blog-read-link">Read →</span>
+        </div>
+      </div>
+
+      <div class="blog-card fade-up" data-cat="dl">
+        <div class="blog-card-eyebrow">
+          <span class="blog-category">Deep Learning</span>
+          <span class="blog-read-time">⏱ 15 min read</span>
+        </div>
+        <div class="blog-card-title">Attention is All You Need — Explained Simply</div>
+        <div class="blog-card-excerpt">Breaking down the Transformer architecture, self-attention mechanism, and why it revolutionized NLP forever.</div>
+        <div class="blog-card-footer">
+          <span class="blog-date">Apr 30, 2025</span>
+          <span class="blog-read-link">Read →</span>
+        </div>
+      </div>
+
+      <div class="blog-card fade-up" data-cat="nlp">
+        <div class="blog-card-eyebrow">
+          <span class="blog-category">NLP</span>
+          <span class="blog-read-time">⏱ 10 min read</span>
+        </div>
+        <div class="blog-card-title">Building a Sentiment Classifier with BERT in 2025</div>
+        <div class="blog-card-excerpt">Step-by-step fine-tuning of BERT on a custom dataset using HuggingFace Transformers and PyTorch.</div>
+        <div class="blog-card-footer">
+          <span class="blog-date">Apr 18, 2025</span>
+          <span class="blog-read-link">Read →</span>
+        </div>
+      </div>
+
+      <div class="blog-card fade-up" data-cat="pandas">
+        <div class="blog-card-eyebrow">
+          <span class="blog-category">Pandas</span>
+          <span class="blog-read-time">⏱ 7 min read</span>
+        </div>
+        <div class="blog-card-title">Feature Engineering with Pandas: The Complete Guide</div>
+        <div class="blog-card-excerpt">Transform raw features into predictive signals: binning, encoding, datetime extraction, and interaction terms.</div>
+        <div class="blog-card-footer">
+          <span class="blog-date">Apr 5, 2025</span>
+          <span class="blog-read-link">Read →</span>
+        </div>
+      </div>
+
+      <div class="blog-card fade-up" data-cat="career">
+        <div class="blog-card-eyebrow">
+          <span class="blog-category">Career</span>
+          <span class="blog-read-time">⏱ 6 min read</span>
+        </div>
+        <div class="blog-card-title">How to Build a Data Science Portfolio That Gets You Hired</div>
+        <div class="blog-card-excerpt">What hiring managers actually look for: end-to-end projects, communication skills, and demonstrated impact.</div>
+        <div class="blog-card-footer">
+          <span class="blog-date">Mar 22, 2025</span>
+          <span class="blog-read-link">Read →</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- ── AI BRAIN ── -->
+<section id="ai-brain">
+  <div class="container section-pad">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">// neural architecture</div>
+      <h2 class="section-title">The AI <span class="accent">Brain</span></h2>
+      <p class="section-desc">An animated neural network — watch activations flow through layers in real time.</p>
+    </div>
+    <div class="brain-wrap fade-up">
+      <canvas id="brain-canvas" width="800" height="380" style="max-width:100%;border:1px solid rgba(0,212,255,0.12);border-radius:16px;background:rgba(0,0,0,0.4)"></canvas>
+    </div>
+    <div class="brain-info-cards">
+      <div class="brain-info-card fade-up">
+        <div class="brain-info-icon">📥</div>
+        <div class="brain-info-label">Input Layer</div>
+        <div class="brain-info-val">4 Neurons</div>
+      </div>
+      <div class="brain-info-card fade-up">
+        <div class="brain-info-icon">🔗</div>
+        <div class="brain-info-label">Hidden Layers</div>
+        <div class="brain-info-val">3 × 6</div>
+      </div>
+      <div class="brain-info-card fade-up">
+        <div class="brain-info-icon">📤</div>
+        <div class="brain-info-label">Output Layer</div>
+        <div class="brain-info-val">3 Classes</div>
+      </div>
+      <div class="brain-info-card fade-up">
+        <div class="brain-info-icon">⚡</div>
+        <div class="brain-info-label">Activation</div>
+        <div class="brain-info-val">ReLU</div>
+      </div>
+      <div class="brain-info-card fade-up">
+        <div class="brain-info-icon">🎯</div>
+        <div class="brain-info-label">Optimizer</div>
+        <div class="brain-info-val">Adam</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container section-pad">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">// about me</div>
+      <h2 class="section-title">The <span class="accent">Scientist</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="fade-up">
+        <div class="about-avatar">🧠</div>
+        <div class="about-name">mAi</div>
+        <div class="about-role">Data Scientist & ML Engineer</div>
+        <div class="about-bio">
+          Passionate about transforming raw data into intelligent systems. I build end-to-end machine learning pipelines, craft interactive data visualizations, and write tutorials that make complex concepts accessible to everyone.
+          <br><br>
+          Currently exploring large language models, reinforcement learning, and AI-driven automation. Always learning, always building.
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-card-num" data-count="24" data-suffix="+">0</div><div class="stat-card-label">Projects</div></div>
+          <div class="stat-card"><div class="stat-card-num" data-count="18" data-suffix="+">0</div><div class="stat-card-label">Articles</div></div>
+          <div class="stat-card"><div class="stat-card-num" data-count="3" data-suffix=" yrs">0</div><div class="stat-card-label">Experience</div></div>
+          <div class="stat-card"><div class="stat-card-num" data-count="12" data-suffix="+">0</div><div class="stat-card-label">Technologies</div></div>
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <div class="skills-section">
+          <div class="skills-title">Core Skills</div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label">Python & Data Science<span class="skill-pct">95%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:95%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label">Machine Learning<span class="skill-pct">90%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label">Data Visualization<span class="skill-pct">88%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:88%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label">Deep Learning & NLP<span class="skill-pct">82%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:82%"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-label">SQL & Databases<span class="skill-pct">85%</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="width:85%"></div></div>
+          </div>
+        </div>
+
+        <div class="skills-section">
+          <div class="skills-title">Technologies</div>
+          <div class="tag-row" style="gap:8px">
+            <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span>
+            <span class="tag">Scikit-learn</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span>
+            <span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Plotly</span>
+            <span class="tag">SQL</span><span class="tag">FastAPI</span><span class="tag">Docker</span>
+            <span class="tag">Jupyter</span><span class="tag">Git</span><span class="tag">HuggingFace</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container section-pad">
+    <div class="section-header fade-up">
+      <div class="section-eyebrow">// get in touch</div>
+      <h2 class="section-title">Let's <span class="accent">Connect</span></h2>
+      <p class="section-desc">Have a project in mind or want to collaborate? Send a message.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="contact-info-title">Open to opportunities</div>
+        <div class="contact-info-desc">I'm available for freelance data science projects, consulting, and full-time positions. Always happy to discuss interesting problems.</div>
+        <div class="social-links">
+          <a href="https://github.com" class="social-link" target="_blank">
+            <span class="social-icon">💻</span>
+            <div class="social-details"><div class="social-platform">GitHub</div><div class="social-handle">@mAi-datascience</div></div>
+          </a>
+          <a href="https://linkedin.com" class="social-link" target="_blank">
+            <span class="social-icon">🔗</span>
+            <div class="social-details"><div class="social-platform">LinkedIn</div><div class="social-handle">linkedin.com/in/mAi</div></div>
+          </a>
+          <a href="mailto:hello@mai.dev" class="social-link">
+            <span class="social-icon">📧</span>
+            <div class="social-details"><div class="social-platform">Email</div><div class="social-handle">hello@mai.dev</div></div>
+          </a>
+          <a href="https://kaggle.com" class="social-link" target="_blank">
+            <span class="social-icon">📊</span>
+            <div class="social-details"><div class="social-platform">Kaggle</div><div class="social-handle">kaggle.com/mai</div></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <form class="contact-form" id="contact-form">
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-input" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input type="text" class="form-input" placeholder="Project discussion" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Tell me about your project or question..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-text">Built with ❤️ by <span>mAi</span> — Data Science & AI Laboratory · 2025</div>
+  <nav class="footer-nav">
+    <a href="#hero">Home</a>
+    <a href="#playground">Playground</a>
+    <a href="#projects">Projects</a>
+    <a href="#blog">Blog</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</footer>
+
+</body>
+</html>
